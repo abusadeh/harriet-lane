@@ -184,22 +184,6 @@
     "book_page": 857
   },
   {
-    "name": "CYP2D6",
-    "brand_names": "Intermediate",
-    "see": "",
-    "page_index": 18,
-    "page_number": 19,
-    "book_page": 858
-  },
-  {
-    "name": "CYP2C19",
-    "brand_names": "Consider alternative",
-    "see": "",
-    "page_index": 18,
-    "page_number": 19,
-    "book_page": 858
-  },
-  {
     "name": "AMLODIPINE",
     "brand_names": "Norvasc, Norliqva, Katerzia, and generics, Calcium channel blocker, antihypertensive",
     "see": "",
@@ -290,14 +274,6 @@
   {
     "name": "ARGININE HYDROCHLORIDE―INJECTABLE",
     "brand_names": "",
-    "see": "",
-    "page_index": 29,
-    "page_number": 30,
-    "book_page": 869
-  },
-  {
-    "name": "PREPARATION",
-    "brand_names": "R-Gene 10",
     "see": "",
     "page_index": 29,
     "page_number": 30,
@@ -410,22 +386,6 @@
   {
     "name": "BACITRACIN ± POLYMYXIN B",
     "brand_names": "Various ophthalmic and topical generic products",
-    "see": "",
-    "page_index": 41,
-    "page_number": 42,
-    "book_page": 881
-  },
-  {
-    "name": "BACITRACIN IN COMBINATION WITH POLYMYXIN B:",
-    "brand_names": "Ophthalmic ointment (Polycin and generics): 500 units bacitracin +10,000 units, polymyxin B/g (3.5 g)",
-    "see": "",
-    "page_index": 41,
-    "page_number": 42,
-    "book_page": 881
-  },
-  {
-    "name": "BACITRACIN + POLYMYXIN B:",
-    "brand_names": "",
     "see": "",
     "page_index": 41,
     "page_number": 42,
@@ -626,14 +586,6 @@
   {
     "name": "CAPTOPRIL",
     "brand_names": "Various generics; previously available as Capoten, Angiotensin-converting enzyme inhibitor,",
-    "see": "",
-    "page_index": 61,
-    "page_number": 62,
-    "book_page": 901
-  },
-  {
-    "name": "BID",
-    "brand_names": "Onset within 15–30 min of administration. Peak effect within 1–2 hr. Adjust dose with renal",
     "see": "",
     "page_index": 61,
     "page_number": 62,
@@ -904,22 +856,6 @@
     "book_page": 925
   },
   {
-    "name": "D3–5: 5000 IU",
-    "brand_names": "Decara: 5,000, 25,000 IU",
-    "see": "",
-    "page_index": 85,
-    "page_number": 86,
-    "book_page": 925
-  },
-  {
-    "name": "D3–50: 50,000 IU",
-    "brand_names": "Chewable tab (OTC): 400, 1000, 2000 IU, Continued",
-    "see": "",
-    "page_index": 85,
-    "page_number": 86,
-    "book_page": 925
-  },
-  {
     "name": "CHOLESTYRAMINE",
     "brand_names": "Questran, Questran Light, Cholestyramine Light,, Prevalite, and generics",
     "see": "",
@@ -930,14 +866,6 @@
   {
     "name": "CICLESONIDE",
     "brand_names": "Alvesco, Omnaris, Corticosteroid",
-    "see": "",
-    "page_index": 88,
-    "page_number": 89,
-    "book_page": 928
-  },
-  {
-    "name": "EDTA",
-    "brand_names": "Intranasal (allergic rhinitis):",
     "see": "",
     "page_index": 88,
     "page_number": 89,
@@ -1080,22 +1008,6 @@
     "book_page": 942
   },
   {
-    "name": "CYCLOSPORINE, CYCLOSPORINE MICROEMULSION, CYCLOSPORINE",
-    "brand_names": "MODIFIED continued",
-    "see": "",
-    "page_index": 103,
-    "page_number": 104,
-    "book_page": 943
-  },
-  {
-    "name": "CYCLOSPORINE, CYCLOSPORINE MICROEMULSION, CYCLOSPORINE",
-    "brand_names": "MODIFIED continued",
-    "see": "",
-    "page_index": 104,
-    "page_number": 105,
-    "book_page": 944
-  },
-  {
     "name": "CYPROHEPTADINE",
     "brand_names": "Various generics; previously available as Periactin, Antihistamine",
     "see": "",
@@ -1136,24 +1048,8 @@
     "book_page": 948
   },
   {
-    "name": "SC/IV.",
-    "brand_names": ">1 g/dL increase in hemoglobin in any 2-wk",
-    "see": "",
-    "page_index": 109,
-    "page_number": 110,
-    "book_page": 949
-  },
-  {
     "name": "DEFEROXAMINE MESYLATE",
     "brand_names": "Desferal and generics, Chelating agent",
-    "see": "",
-    "page_index": 111,
-    "page_number": 112,
-    "book_page": 951
-  },
-  {
-    "name": "(CRRT).",
-    "brand_names": "High doses and concomitant low ferritin levels have also been associated with growth",
     "see": "",
     "page_index": 111,
     "page_number": 112,
@@ -1190,30 +1086,6 @@
     "page_index": 115,
     "page_number": 116,
     "book_page": 955
-  },
-  {
-    "name": "≥6 YR AND ADOLESCENT",
-    "brand_names": "Immediate-",
-    "see": "",
-    "page_index": 116,
-    "page_number": 117,
-    "book_page": 956
-  },
-  {
-    "name": "CONVERTING FROM METHYLPHENIDATE:",
-    "brand_names": "≥6 yr and adult: Start at 50% of the total daily dose of racemic methylphenidate with the",
-    "see": "",
-    "page_index": 116,
-    "page_number": 117,
-    "book_page": 956
-  },
-  {
-    "name": "CONVERTING FROM IMMEDIATE-RELEASE TABS (BID) TO EXTENDED-RELEASE CAPS (ONCE DAILY)",
-    "brand_names": "",
-    "see": "",
-    "page_index": 116,
-    "page_number": 117,
-    "book_page": 956
   },
   {
     "name": "DEXTROAMPHETAMINE ± AMPHETAMINE",
@@ -1400,14 +1272,6 @@
     "book_page": 978
   },
   {
-    "name": "RESPIRATORY BRONCHODILATOR USE:",
-    "brand_names": "SC Injection (use 1:1000 or 1 mg/mL aqueous injection):",
-    "see": "",
-    "page_index": 140,
-    "page_number": 141,
-    "book_page": 980
-  },
-  {
     "name": "EPINEPHRINE, RACEMIC",
     "brand_names": "Asthmanefrin and S-2",
     "see": "",
@@ -1422,22 +1286,6 @@
     "page_index": 141,
     "page_number": 142,
     "book_page": 981
-  },
-  {
-    "name": "DOSAGE ADJUSTMENT FOR ANEMIA IN CHRONIC RENAL FAILURE:",
-    "brand_names": "Reduce dose by ≥25%: When Hgb increases >1 g/dL in any 2-wk period. Dose reductions",
-    "see": "",
-    "page_index": 142,
-    "page_number": 143,
-    "book_page": 982
-  },
-  {
-    "name": "DOSAGE REDUCTION ADJUSTMENT/WITHHOLDING THERAPY FOR ANEMIA IN CANCER:",
-    "brand_names": "If Hgb exceeds a level needed to avoid blood transfusion: Withhold dose and resume",
-    "see": "",
-    "page_index": 142,
-    "page_number": 143,
-    "book_page": 982
   },
   {
     "name": "EPOPROSTENOL",
@@ -1462,14 +1310,6 @@
     "page_index": 144,
     "page_number": 145,
     "book_page": 984
-  },
-  {
-    "name": "ERGOTAMINE PLUS CAFFEINE:",
-    "brand_names": "Doses based on mg of ergotamine",
-    "see": "",
-    "page_index": 145,
-    "page_number": 146,
-    "book_page": 985
   },
   {
     "name": "ERTAPENEM",
@@ -1808,14 +1648,6 @@
     "book_page": 1021
   },
   {
-    "name": "PRN",
-    "brand_names": "Onset of action: 15–30 min. May cause rectal irritation, abdominal pain, bloating, and, dizziness. Insert suppository high into rectum and retain for 15 min.",
-    "see": "",
-    "page_index": 181,
-    "page_number": 182,
-    "book_page": 1021
-  },
-  {
     "name": "GLYCOPYRROLATE",
     "brand_names": "Glycate, Glyrx-PF, Cuvposa, and generics; previously, available as Robinul",
     "see": "",
@@ -1842,14 +1674,6 @@
   {
     "name": "GUANFACINE",
     "brand_names": "Intuniv and generics, α 2 -adrenergic agonist",
-    "see": "",
-    "page_index": 184,
-    "page_number": 185,
-    "book_page": 1024
-  },
-  {
-    "name": "CYP3A4",
-    "brand_names": "Characteristic",
     "see": "",
     "page_index": 184,
     "page_number": 185,
@@ -2048,38 +1872,6 @@
     "book_page": 1047
   },
   {
-    "name": "FERRIC GLUCONATE (IV):",
-    "brand_names": "Iron deficiency anemia in patients undergoing chronic hemodialysis who are receiving",
-    "see": "",
-    "page_index": 207,
-    "page_number": 208,
-    "book_page": 1047
-  },
-  {
-    "name": "IRON DEXTRAN (IV OR IM):",
-    "brand_names": "Iron deficiency anemia (≥4 mo, child, adolescent):, Test dose (IV over 5 min or IM; may initiate treatment dose 1 hr after test dose):",
-    "see": "",
-    "page_index": 207,
-    "page_number": 208,
-    "book_page": 1047
-  },
-  {
-    "name": "IRON SUCROSE (IV):",
-    "brand_names": "Test dose (optional): Infuse 25% of first day dose up to a max. of 25 mg undiluted over",
-    "see": "",
-    "page_index": 208,
-    "page_number": 209,
-    "book_page": 1048
-  },
-  {
-    "name": "FERRIC CARBOXYMALTOSE (IV):",
-    "brand_names": "Iron deficiency anemia:",
-    "see": "",
-    "page_index": 208,
-    "page_number": 209,
-    "book_page": 1048
-  },
-  {
     "name": "IRON―ORAL PREPARATIONS",
     "brand_names": "Ferrous sulfate: Fer-In-Sol, Slow FE, Slow Iron, and, many generics",
     "see": "",
@@ -2106,14 +1898,6 @@
   {
     "name": "ISOPROTERENOL",
     "brand_names": "Generics; previously available as Isuprel",
-    "see": "",
-    "page_index": 212,
-    "page_number": 213,
-    "book_page": 1052
-  },
-  {
-    "name": "EDTA",
-    "brand_names": "NOTE: The dosage units for adults are in mCg/min, compared to mCg/kg/min for children., IV infusion:",
     "see": "",
     "page_index": 212,
     "page_number": 213,
@@ -2192,14 +1976,6 @@
     "book_page": 1060
   },
   {
-    "name": "(IM, IV, PO).",
-    "brand_names": "",
-    "see": "",
-    "page_index": 220,
-    "page_number": 221,
-    "book_page": 1060
-  },
-  {
     "name": "LABETALOL",
     "brand_names": "Generics; previously available as Normodyne and",
     "see": "",
@@ -2214,30 +1990,6 @@
     "page_index": 222,
     "page_number": 223,
     "book_page": 1062
-  },
-  {
-    "name": "TID",
-    "brand_names": "PO: Increase by 1",
-    "see": "",
-    "page_index": 222,
-    "page_number": 223,
-    "book_page": 1062
-  },
-  {
-    "name": "BID",
-    "brand_names": "PO/IV: Increase by 1 mg/kg/",
-    "see": "",
-    "page_index": 222,
-    "page_number": 223,
-    "book_page": 1062
-  },
-  {
-    "name": "BID",
-    "brand_names": "Adjunctive therapy: 100–200",
-    "see": "",
-    "page_index": 223,
-    "page_number": 224,
-    "book_page": 1063
   },
   {
     "name": "LACTULOSE",
@@ -2262,14 +2014,6 @@
     "page_index": 225,
     "page_number": 226,
     "book_page": 1065
-  },
-  {
-    "name": "WITHOUT",
-    "brand_names": "valproic acid",
-    "see": "",
-    "page_index": 229,
-    "page_number": 230,
-    "book_page": 1069
   },
   {
     "name": "LANSOPRAZOLE",
@@ -2408,14 +2152,6 @@
     "book_page": 1085
   },
   {
-    "name": "DOSAGES ARE FOR IMMEDIATE-RELEASE DOSAGE FORMS (TABS, INJECTION, AND ORAL",
-    "brand_names": "SOLUTION) (for extended-release capsules, see Remarks):, Status epilepticus (IV route is preferred but may use IM route if IV is not available):",
-    "see": "",
-    "page_index": 245,
-    "page_number": 246,
-    "book_page": 1085
-  },
-  {
     "name": "LOSARTAN",
     "brand_names": "Cozaar and generics, Angiotensin II receptor antagonist",
     "see": "",
@@ -2536,14 +2272,6 @@
     "book_page": 1099
   },
   {
-    "name": "CYP2D6.",
-    "brand_names": "",
-    "see": "See Chapter 6 for equianalgesic dosing and onset of action. Adjust dose in renal failure (see",
-    "page_index": 259,
-    "page_number": 260,
-    "book_page": 1099
-  },
-  {
     "name": "METHIMAZOLE",
     "brand_names": "Generics; previously available as Tapazole",
     "see": "",
@@ -2566,38 +2294,6 @@
     "page_index": 261,
     "page_number": 262,
     "book_page": 1101
-  },
-  {
-    "name": "PRN",
-    "brand_names": "60 mg/24 hr",
-    "see": "",
-    "page_index": 262,
-    "page_number": 263,
-    "book_page": 1102
-  },
-  {
-    "name": "9:30 PM; 8:00 PM",
-    "brand_names": "was the most",
-    "see": "",
-    "page_index": 262,
-    "page_number": 263,
-    "book_page": 1102
-  },
-  {
-    "name": "QHS",
-    "brand_names": "100 mg/24 hr",
-    "see": "",
-    "page_index": 262,
-    "page_number": 263,
-    "book_page": 1102
-  },
-  {
-    "name": "PRN",
-    "brand_names": "≤50 kg: 60 mg/24",
-    "see": "",
-    "page_index": 263,
-    "page_number": 264,
-    "book_page": 1103
   },
   {
     "name": "METHYLPREDNISOLONE",
@@ -2694,22 +2390,6 @@
     "page_index": 274,
     "page_number": 275,
     "book_page": 1114
-  },
-  {
-    "name": "BID.",
-    "brand_names": "Previously treated with oral corticosteroids: Start with 440 mCg BID; max. dose: 880 mCg/24 hr.",
-    "see": "",
-    "page_index": 275,
-    "page_number": 276,
-    "book_page": 1115
-  },
-  {
-    "name": "MOMETASONE FUROATE + FOMOTEROL FUMARATE (DULERA):",
-    "brand_names": "",
-    "see": "",
-    "page_index": 275,
-    "page_number": 276,
-    "book_page": 1115
   },
   {
     "name": "MONTELUKAST",
@@ -2992,14 +2672,6 @@
     "book_page": 1145
   },
   {
-    "name": "EXTENDED RELEASE TABS (OXTELLAR XR; SEE REMARKS):",
-    "brand_names": "",
-    "see": "",
-    "page_index": 306,
-    "page_number": 307,
-    "book_page": 1146
-  },
-  {
     "name": "OXYBUTYNIN CHLORIDE",
     "brand_names": "Oxytrol, Oxytrol for Women, and generics; previously, available as Ditropan",
     "see": "",
@@ -3080,28 +2752,12 @@
     "book_page": 1155
   },
   {
-    "name": "PENICILLIN G PREPARATIONS—AQUEOUS POTASSIUM",
+    "name": "PENICILLIN G PREPARATIONS—AQUEOUS POTASSIUM AND SODIUM",
     "brand_names": "",
     "see": "",
     "page_index": 316,
     "page_number": 317,
     "book_page": 1156
-  },
-  {
-    "name": "AND SODIUM",
-    "brand_names": "Pfizerpen and generics, Antibiotic, aqueous penicillin",
-    "see": "",
-    "page_index": 316,
-    "page_number": 317,
-    "book_page": 1156
-  },
-  {
-    "name": "PENICILLIN G PREPARATIONS—AQUEOUS POTASSIUM AND SODIUM",
-    "brand_names": "continued",
-    "see": "",
-    "page_index": 317,
-    "page_number": 318,
-    "book_page": 1157
   },
   {
     "name": "PENICILLIN G PREPARATIONS—BENZATHINE",
@@ -3112,28 +2768,12 @@
     "book_page": 1157
   },
   {
-    "name": "PENICILLIN G PREPARATIONS—PENICILLIN G",
+    "name": "PENICILLIN G PREPARATIONS—PENICILLIN G BENZATHINE AND PENICILLIN G PROCAINE",
     "brand_names": "",
     "see": "",
     "page_index": 318,
     "page_number": 319,
     "book_page": 1158
-  },
-  {
-    "name": "BENZATHINE AND PENICILLIN G PROCAINE",
-    "brand_names": "Bicillin C-R, Bicillin C-R 900/300, Antibiotic, penicillin (very-long-acting IM)",
-    "see": "",
-    "page_index": 318,
-    "page_number": 319,
-    "book_page": 1158
-  },
-  {
-    "name": "PENICILLIN G PREPARATIONS—PENICILLIN G BENZATHINE AND",
-    "brand_names": "PENICILLIN G PROCAINE continued",
-    "see": "",
-    "page_index": 319,
-    "page_number": 320,
-    "book_page": 1159
   },
   {
     "name": "PENICILLIN V POTASSIUM",
@@ -3358,14 +2998,6 @@
     "page_index": 339,
     "page_number": 340,
     "book_page": 1179
-  },
-  {
-    "name": "TID–QID.",
-    "brand_names": "",
-    "see": "See Prednisone for remarks. See Chapter 10 for relative steroid potencies. Pregnancy category",
-    "page_index": 340,
-    "page_number": 341,
-    "book_page": 1180
   },
   {
     "name": "PREDNISONE",
@@ -3904,14 +3536,6 @@
     "book_page": 1241
   },
   {
-    "name": "PRN",
-    "brand_names": ">12 yr and adult: 0.25 mg/dose Q20 min PRN × 3; max. total dose: 0.75 mg",
-    "see": "",
-    "page_index": 401,
-    "page_number": 402,
-    "book_page": 1241
-  },
-  {
     "name": "TETRACYCLINE HCL",
     "brand_names": "Various generics; previously available as Sumycin, Antibiotic",
     "see": "",
@@ -3922,14 +3546,6 @@
   {
     "name": "TEZACAFTOR AND IVACAFTOR",
     "brand_names": "Symdeko",
-    "see": "",
-    "page_index": 402,
-    "page_number": 403,
-    "book_page": 1242
-  },
-  {
-    "name": "QAM",
-    "brand_names": "No ivacaftor",
     "see": "",
     "page_index": 402,
     "page_number": 403,

@@ -1,0 +1,9 @@
+{
+  "name": "harriet-lane-pwa",
+  "private": true,
+  "type": "module",
+  "description": "Web copy of the Harriet Lane formulary. Only the tests use Node; the site itself is static.",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}

@@ -11,6 +11,36 @@
   --badge-text: #134277;
   --viewer-bg: #eceff1;
   --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --on-primary: #ffffff;
+  --surface-alt: #fafafa;
+  --pill-bg: #f1f5f9;
+  --card-border: #e2e8f0;
+  --input-border: #cbd5e1;
+  --btn-secondary-bg: #e2e8f0;
+  --btn-secondary-text: #334155;
+  --overlay: rgba(255, 255, 255, 0.7);
+  --star: #f9a825;
+}
+
+/* Night mode: set on the body only while a page is open, like the Android app. */
+body.night-view {
+  --primary: #9db8e8;
+  --primary-light: #262c38;
+  --primary-dark: #7f9fd6;
+  --on-primary: #10151f;
+  --surface: #16181c;
+  --surface-alt: #1c1f24;
+  --background: #0e0e10;
+  --text-main: #e6e6e6;
+  --text-sub: #9aa0a6;
+  --border: #2a2d33;
+  --input-border: #3a3f47;
+  --card-border: #2f333a;
+  --pill-bg: #23262b;
+  --btn-secondary-bg: #2a2d33;
+  --btn-secondary-text: #d6d9de;
+  --viewer-bg: #0e0e10;
+  --overlay: rgba(14, 14, 16, 0.7);
 }
 
 * {
@@ -21,6 +51,15 @@
   transition: none !important;
   animation-duration: 0s !important;
   animation-delay: 0s !important;
+}
+
+.spinner {
+  animation-duration: 0.8s !important;
+}
+
+/* A sideways swipe turns the page in the viewer; it must not also be taken as the browser's "go back" gesture. */
+html, body {
+  overscroll-behavior-x: none;
 }
 
 body {
@@ -93,6 +132,28 @@ body {
   background: var(--primary-light);
 }
 
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.icon-btn:disabled:active {
+  background: none;
+}
+
+.icon-btn.is-on {
+  background: var(--primary-light);
+}
+
+/* A starred drug shows a filled star. */
+.icon-btn.is-favorite {
+  color: var(--star);
+}
+
+.icon-btn.is-favorite svg {
+  fill: var(--star);
+}
+
 /* Search Box */
 .search-box-wrapper {
   position: relative;
@@ -102,7 +163,7 @@ body {
 .search-input {
   width: 100%;
   height: 44px;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid var(--input-border);
   border-radius: 22px;
   padding: 0 42px 0 42px;
   font-size: 16px; /* Prevents auto-zoom on iOS Safari */
@@ -159,6 +220,39 @@ body {
   flex: 1;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+}
+
+.section-header {
+  padding: 12px 16px 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.fav-mark {
+  color: var(--star);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.empty-list {
+  padding: 40px;
+  text-align: center;
+  color: var(--text-sub);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.empty-list strong {
+  font-size: 1.1rem;
+  color: var(--text-main);
+}
+
+.empty-list span {
+  font-size: 0.85rem;
 }
 
 .drug-item {
@@ -242,7 +336,12 @@ body {
 
 .viewer-actions {
   display: flex;
-  gap: 2px;
+  gap: 0;
+}
+
+/* Five buttons share the header with the title, so they are a little tighter than elsewhere. */
+.viewer-actions .icon-btn {
+  padding: 6px;
 }
 
 /* Canvas Area */
@@ -256,9 +355,10 @@ body {
   align-items: flex-start;
   justify-content: center;
   padding: 8px;
+  overscroll-behavior: contain;
 }
 
-.page-image, #pdf-canvas {
+.page-image {
   display: block;
   max-width: 100%;
   height: auto;
@@ -269,6 +369,31 @@ body {
   transition: transform 0.12s ease-out;
   user-select: none;
   -webkit-user-select: none;
+}
+
+/* Same look as the Android app: white becomes near black and black becomes soft white. */
+body.night-view .page-image {
+  filter: invert(0.9) hue-rotate(180deg);
+  box-shadow: none;
+}
+
+.page-error {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-sub);
+  background: var(--viewer-bg);
+  z-index: 9;
+}
+
+.page-error.show {
+  display: flex;
 }
 
 /* Bottom Bar */
@@ -284,8 +409,8 @@ body {
 }
 
 .nav-pill {
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: var(--pill-bg);
+  border: 1px solid var(--card-border);
   border-radius: 20px;
   padding: 7px 16px;
   font-size: 0.88rem;
@@ -315,7 +440,7 @@ body {
 }
 
 .modal-card {
-  background: white;
+  background: var(--surface);
   border-radius: 16px;
   width: 100%;
   max-width: 460px;
@@ -360,7 +485,7 @@ body {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  background: #fafafa;
+  background: var(--surface-alt);
 }
 
 .btn {
@@ -375,7 +500,7 @@ body {
 
 .btn-primary {
   background: var(--primary);
-  color: white;
+  color: var(--on-primary);
 }
 
 .btn-primary:active {
@@ -383,8 +508,8 @@ body {
 }
 
 .btn-secondary {
-  background: #e2e8f0;
-  color: #334155;
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
 }
 
 .export-option-card {
@@ -392,7 +517,7 @@ body {
   align-items: center;
   gap: 14px;
   padding: 14px;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid var(--card-border);
   border-radius: 12px;
   margin-bottom: 10px;
   cursor: pointer;
@@ -414,6 +539,9 @@ body {
   position: fixed;
   bottom: 80px;
   left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  text-align: center;
   transform: translateX(-50%) translateY(20px);
   background: rgba(15, 23, 42, 0.92);
   color: white;
@@ -437,7 +565,7 @@ body {
 .spinner-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(255,255,255,0.7);
+  background: var(--overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -448,7 +576,7 @@ body {
 .spinner {
   width: 36px;
   height: 36px;
-  border: 3.5px solid #cbd5e1;
+  border: 3.5px solid var(--card-border);
   border-top-color: var(--primary);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -490,74 +618,4 @@ body {
   font-weight: 600;
   color: #64748b;
   line-height: 1.2;
-}
-
-.card-title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-  gap: 8px;
-}
-
-.mode-toggle-group {
-  display: flex;
-  background: #f1f5f9;
-  padding: 3px;
-  border-radius: 20px;
-  gap: 3px;
-}
-
-.mode-pill {
-  border: none;
-  background: transparent;
-  padding: 5px 12px;
-  border-radius: 16px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #64748b;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.mode-pill.active {
-  background: #1e3a8a;
-  color: #ffffff;
-  box-shadow: 0 2px 5px rgba(30, 58, 138, 0.25);
-}
-
-.route-badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  background: #e0f2fe;
-  color: #0369a1;
-  padding: 2px 8px;
-  border-radius: 8px;
-}
-
-.manual-conc-box {
-  margin-top: 10px;
-  padding: 10px 12px;
-  background: #f8fafc;
-  border: 1.5px dashed #cbd5e1;
-  border-radius: 10px;
-}
-
-.manual-conc-title {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #1e3a8a;
-  margin-bottom: 6px;
-}
-
-.manual-conc-row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.conc-divider {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #64748b;
 }

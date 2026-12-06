@@ -18,7 +18,7 @@
   <link rel="manifest" href="manifest.json">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=2.6.1">
+  <link rel="stylesheet" href="style.css?v=2.7.0">
 </head>
 <body>
 
@@ -61,11 +61,21 @@
       </button>
 
       <div class="viewer-title-box">
-        <div id="viewer-drug-title" class="viewer-drug-title">ACETAMINOPHEN</div>
-        <div id="viewer-page-subtitle" class="viewer-page-subtitle">Book P. 840 (1/444)</div>
+        <div id="viewer-drug-title" class="viewer-drug-title">Harriet Lane Formulary</div>
+        <div id="viewer-page-subtitle" class="viewer-page-subtitle">Book P. 840</div>
       </div>
 
       <div class="viewer-actions">
+        <!-- Favorite: the drug on this page -->
+        <button id="favorite-btn" class="icon-btn" title="Add to favorites" aria-label="Favorite" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        </button>
+
+        <!-- Night mode -->
+        <button id="night-btn" class="icon-btn" title="Night mode" aria-label="Night mode" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
         <!-- Copy Text Button -->
         <button id="copy-text-btn" class="icon-btn" title="Copy Page Text">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -87,20 +97,24 @@
       <div id="spinner" class="spinner-overlay" style="display: none;">
         <div class="spinner"></div>
       </div>
+      <div id="page-error" class="page-error">
+        <p id="page-error-text">The page could not be loaded. Check your connection and try again.</p>
+        <button id="page-retry-btn" class="btn btn-primary">Try again</button>
+      </div>
       <img id="page-image" class="page-image" alt="Book Page" />
     </div>
 
     <footer class="bottom-nav">
-      <button id="prev-page-btn" class="icon-btn">
+      <button id="prev-page-btn" class="icon-btn" aria-label="Previous page">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
 
       <div id="page-jump-pill" class="nav-pill">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-        <span id="nav-page-indicator">P. 840 (1/444)</span>
+        <span id="nav-page-indicator">P. 840</span>
       </div>
 
-      <button id="next-page-btn" class="icon-btn">
+      <button id="next-page-btn" class="icon-btn" aria-label="Next page">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
     </footer>
@@ -177,18 +191,21 @@
 <div id="toast" class="toast-msg">Copied successfully</div>
 
 <!-- Scripts -->
-<script src="app.js?v=2.6.1"></script>
+<script type="module" src="app.js?v=2.7.0"></script>
 
 <!-- Service Worker & Aggressive Cache Invalidation -->
 <script>
   (function() {
-    const CURRENT_VERSION = '2.6.1';
+    const CURRENT_VERSION = '2.7.0';
     const storedVersion = localStorage.getItem('harriet_lane_pwa_version');
 
     if (storedVersion !== CURRENT_VERSION) {
       if ('caches' in window) {
+        // Old releases go; this release's cache and the page images (they never change) stay.
         caches.keys().then((keys) => {
-          return Promise.all(keys.map((k) => caches.delete(k)));
+          return Promise.all(keys
+            .filter((k) => !k.startsWith('harriet-lane-pages-') && k !== 'harriet-lane-v' + CURRENT_VERSION)
+            .map((k) => caches.delete(k)));
         }).then(() => {
           localStorage.setItem('harriet_lane_pwa_version', CURRENT_VERSION);
           console.log('[PWA] Stale caches purged for v' + CURRENT_VERSION);
