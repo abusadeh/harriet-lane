@@ -358,21 +358,20 @@ body {
   overscroll-behavior: contain;
 }
 
-.page-image {
+.page-canvas {
   display: block;
-  max-width: 100%;
+  flex: 0 0 auto;
+  width: min(100%, 900px);
   height: auto;
   box-shadow: 0 4px 16px rgba(0,0,0,0.12);
   border-radius: 4px;
   background: white;
-  transform-origin: top center;
-  transition: transform 0.12s ease-out;
   user-select: none;
   -webkit-user-select: none;
 }
 
 /* Same look as the Android app: white becomes near black and black becomes soft white. */
-body.night-view .page-image {
+body.night-view .page-canvas {
   filter: invert(0.9) hue-rotate(180deg);
   box-shadow: none;
 }

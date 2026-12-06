@@ -18,7 +18,7 @@
   <link rel="manifest" href="manifest.json">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=2.7.0">
+  <link rel="stylesheet" href="style.css?v=2.8.0">
 </head>
 <body>
 
@@ -98,10 +98,10 @@
         <div class="spinner"></div>
       </div>
       <div id="page-error" class="page-error">
-        <p id="page-error-text">The page could not be loaded. Check your connection and try again.</p>
+        <p id="page-error-text">The page could not be drawn. Try again.</p>
         <button id="page-retry-btn" class="btn btn-primary">Try again</button>
       </div>
-      <img id="page-image" class="page-image" alt="Book Page" />
+      <canvas id="page-canvas" class="page-canvas" role="img" aria-label="Book page"></canvas>
     </div>
 
     <footer class="bottom-nav">
@@ -191,20 +191,20 @@
 <div id="toast" class="toast-msg">Copied successfully</div>
 
 <!-- Scripts -->
-<script type="module" src="app.js?v=2.7.0"></script>
+<script type="module" src="app.js?v=2.8.0"></script>
 
 <!-- Service Worker & Aggressive Cache Invalidation -->
 <script>
   (function() {
-    const CURRENT_VERSION = '2.7.0';
+    const CURRENT_VERSION = '2.8.0';
     const storedVersion = localStorage.getItem('harriet_lane_pwa_version');
 
     if (storedVersion !== CURRENT_VERSION) {
       if ('caches' in window) {
-        // Old releases go; this release's cache and the page images (they never change) stay.
+        // Old releases go (and the page images of 2.7.0); this release's cache and the book cache (the PDF never changes) stay.
         caches.keys().then((keys) => {
           return Promise.all(keys
-            .filter((k) => !k.startsWith('harriet-lane-pages-') && k !== 'harriet-lane-v' + CURRENT_VERSION)
+            .filter((k) => !k.startsWith('harriet-lane-book-') && k !== 'harriet-lane-v' + CURRENT_VERSION)
             .map((k) => caches.delete(k)));
         }).then(() => {
           localStorage.setItem('harriet_lane_pwa_version', CURRENT_VERSION);

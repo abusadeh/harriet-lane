@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 
 import { TOTAL_PAGES, createSpans } from '../logic.js';
 
@@ -99,9 +99,8 @@ test('drug names split over two lines were joined', () => {
   assert.ok(names.includes('PENICILLIN G PREPARATIONS—PENICILLIN G BENZATHINE AND PENICILLIN G PROCAINE'));
 });
 
-test('every page has text to copy and share, and an image to show', () => {
+test('every page has text to copy and share', () => {
   for (let page = 0; page < TOTAL_PAGES; page++) {
     assert.ok((texts[String(page)] || '').trim().length > 0, `page ${page} has no text`);
-    assert.ok(existsSync(new URL(`../pages/page_${page}.webp`, import.meta.url)), `page ${page} has no image`);
   }
 });

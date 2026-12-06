@@ -1,14 +1,20 @@
-const CACHE_NAME = 'harriet-lane-v2.7.0';
+const CACHE_NAME = 'harriet-lane-v2.8.0';
 
-// The page images never change between releases, so they live in a cache of their own that a new
-// release keeps (a phone does not download them again). Change the number in its name only if an image changes.
-const PAGES_CACHE = 'harriet-lane-pages-1';
+// The book and the PDF.js library never change between releases, so they live in a cache of their own
+// that a new release keeps. Change the number in its name only if one of these files changes.
+const BOOK_CACHE = 'harriet-lane-book-1';
+const BOOK_ASSETS = [
+  './harriet_lane_doses.pdf',
+  './lib/pdf.min.mjs',
+  './lib/pdf.worker.min.mjs'
+];
+
 const CORE_ASSETS = [
   './',
   './index.html',
-  './style.css?v=2.7.0',
-  './app.js?v=2.7.0',
-  './logic.js?v=2.7.0',
+  './style.css?v=2.8.0',
+  './app.js?v=2.8.0',
+  './logic.js?v=2.8.0',
   './manifest.json',
   './drugs_index.json',
   './pages_text.json',
@@ -16,16 +22,23 @@ const CORE_ASSETS = [
   './icon-512.png'
 ];
 
+async function precache() {
+  const core = await caches.open(CACHE_NAME);
+  const book = await caches.open(BOOK_CACHE);
+  const missing = [];
+  for (const asset of BOOK_ASSETS) {
+    if (!(await book.match(asset))) missing.push(asset);
+  }
+  try {
+    await Promise.all([core.addAll(CORE_ASSETS), book.addAll(missing)]);
+  } catch (err) {
+    console.warn('[SW] Pre-caching partial failure:', err);
+  }
+}
+
 self.addEventListener('install', (event) => {
   self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log('[SW] Pre-caching core assets v2.7.0...');
-      return cache.addAll(CORE_ASSETS).catch((err) => {
-        console.warn('[SW] Core asset pre-caching partial failure:', err);
-      });
-    })
-  );
+  event.waitUntil(precache());
 });
 
 self.addEventListener('activate', (event) => {
@@ -33,7 +46,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME && key !== PAGES_CACHE) {
+          if (key !== CACHE_NAME && key !== BOOK_CACHE) {
             console.log('[SW] Deleting old cache:', key);
             return caches.delete(key);
           }
@@ -43,28 +56,34 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
-  const isBookPage = url.pathname.includes('/pages/') && url.pathname.endsWith('.webp');
-  const isImageOrMedia = url.pathname.endsWith('.webp') || 
-                         url.pathname.endsWith('.png') || 
-                         url.pathname.endsWith('.jpg') || 
-                         url.pathname.endsWith('.ico');
+function cacheFirst(request, cacheName) {
+  return caches.match(request).then((cached) => {
+    if (cached) return cached;
+    return fetch(request).then((res) => {
+      if (res && res.status === 200) {
+        const clone = res.clone();
+        caches.open(cacheName).then((cache) => cache.put(request, clone));
+      }
+      return res;
+    });
+  });
+}
 
-  if (isImageOrMedia) {
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  const isBookFile = url.pathname.endsWith('.pdf') || url.pathname.includes('/lib/');
+  const isImage = url.pathname.endsWith('.png') ||
+                  url.pathname.endsWith('.jpg') ||
+                  url.pathname.endsWith('.webp') ||
+                  url.pathname.endsWith('.ico');
+
+  if (isBookFile) {
+    // The book and PDF.js: cache-first, they never change
+    event.respondWith(cacheFirst(event.request, BOOK_CACHE));
+  } else if (isImage) {
     // Cache-first for images, falling back to network
-    event.respondWith(
-      caches.match(event.request).then((cached) => {
-        if (cached) return cached;
-        return fetch(event.request).then((res) => {
-          if (res && res.status === 200) {
-            const clone = res.clone();
-            caches.open(isBookPage ? PAGES_CACHE : CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
-          return res;
-        });
-      })
-    );
+    event.respondWith(cacheFirst(event.request, CACHE_NAME));
   } else {
     // Network-first for code assets (HTML, JS, CSS, JSON) to ensure updates are NEVER delayed
     event.respondWith(

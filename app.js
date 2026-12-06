@@ -1,4 +1,4 @@
-// Harriet Lane Formulary viewer. Each page is an image of the book (pages/page_N.webp).
+// Harriet Lane Formulary viewer. Every page is drawn from the book's PDF with PDF.js.
 import {
   BOOK_TITLE,
   TOTAL_PAGES,
@@ -12,11 +12,14 @@ import {
   parseShortcuts,
   serializeShortcuts,
   toggleFavorite,
-} from './logic.js?v=2.7.0';
+} from './logic.js?v=2.8.0';
 
+const BOOK_PDF = 'harriet_lane_doses.pdf';
 const SHORTCUTS_KEY = 'harriet_shortcuts';
 const NIGHT_KEY = 'harriet_night';
 const SWIPE_DISTANCE = 72; // CSS pixels a finger must travel sideways to turn the page
+const MAX_PAGE_WIDTH = 900; // CSS pixels; wider screens show the page at this width
+const MAX_CANVAS_PIXELS = 2600; // widest bitmap we draw, to keep memory in check
 const THEME_DAY = '#1c4b82';
 const THEME_NIGHT = '#16181c';
 
@@ -29,7 +32,7 @@ let openedDrug = null; // the drug the user picked from the list, for pages wher
 let shortcuts = emptyShortcuts();
 let nightMode = false;
 let screen = 'search';
-let loadToken = 0; // a newer page request makes the older one stop
+let drawnPage = -1; // the page the canvas really shows
 
 // DOM elements
 const searchScreen = document.getElementById('search-screen');
@@ -49,10 +52,11 @@ const copyTextBtn = document.getElementById('copy-text-btn');
 const exportPageBtn = document.getElementById('export-page-btn');
 
 const canvasWrapper = document.getElementById('canvas-wrapper');
-const pageImage = document.getElementById('page-image');
 const spinner = document.getElementById('spinner');
 const pageError = document.getElementById('page-error');
+const pageErrorText = document.getElementById('page-error-text');
 const pageRetryBtn = document.getElementById('page-retry-btn');
+let canvas = document.getElementById('page-canvas');
 
 const prevPageBtn = document.getElementById('prev-page-btn');
 const nextPageBtn = document.getElementById('next-page-btn');
@@ -96,7 +100,80 @@ function closeModals() {
   document.querySelectorAll('.modal-overlay').forEach((modal) => modal.classList.remove('show'));
 }
 
-const pageUrl = (index) => `pages/page_${index}.webp`;
+// --- The book: PDF.js is loaded on demand and the whole PDF is read once ---
+
+let bookPromise = null;
+function loadBook() {
+  if (!bookPromise) {
+    bookPromise = (async () => {
+      const pdfjs = await import('./lib/pdf.min.mjs');
+      pdfjs.GlobalWorkerOptions.workerSrc = new URL('./lib/pdf.worker.min.mjs', import.meta.url).href;
+      const response = await fetch(BOOK_PDF);
+      if (!response.ok) throw new Error(`the book could not be downloaded (${response.status})`);
+      const data = new Uint8Array(await response.arrayBuffer());
+      const book = await pdfjs.getDocument({ data, isEvalSupported: false }).promise;
+      if (book.numPages !== TOTAL_PAGES) throw new Error(`the book has ${book.numPages} pages, expected ${TOTAL_PAGES}`);
+      return book;
+    })();
+    bookPromise.catch(() => { bookPromise = null; }); // so the retry button starts again
+  }
+  return bookPromise;
+}
+
+// --- Drawing a page ---
+
+let renderToken = 0; // only the newest request may change the screen
+let renderTask = null;
+
+function showPageError(message) {
+  pageErrorText.textContent = message;
+  pageError.classList.add('show');
+  spinner.style.display = 'none';
+}
+
+async function drawPage(index) {
+  const token = ++renderToken;
+  if (renderTask) renderTask.cancel();
+  pageError.classList.remove('show');
+  spinner.style.display = 'flex';
+  try {
+    const book = await loadBook();
+    if (token !== renderToken) return;
+    const page = await book.getPage(index + 1);
+    if (token !== renderToken) return;
+
+    // Draw at twice the screen's resolution so pinch-zoom stays sharp.
+    const shownWidth = Math.min((canvasWrapper.clientWidth || window.innerWidth) - 16, MAX_PAGE_WIDTH);
+    const pixelWidth = Math.min(Math.round(shownWidth * (window.devicePixelRatio || 1) * 2), MAX_CANVAS_PIXELS);
+    const viewport = page.getViewport({ scale: pixelWidth / page.getViewport({ scale: 1 }).width });
+
+    // Draw off-screen and swap when finished, so the screen never shows a half-drawn or blank page.
+    const next = document.createElement('canvas');
+    next.id = canvas.id;
+    next.className = canvas.className;
+    next.setAttribute('role', 'img');
+    next.setAttribute('aria-label', `Book page ${bookPage(index)}`);
+    next.width = Math.floor(viewport.width);
+    next.height = Math.floor(viewport.height);
+    renderTask = page.render({ canvasContext: next.getContext('2d'), viewport });
+    await renderTask.promise;
+    page.cleanup();
+    if (token !== renderToken) return;
+
+    canvas.replaceWith(next);
+    canvas = next;
+    drawnPage = index;
+    canvasWrapper.scrollTop = 0;
+    spinner.style.display = 'none';
+  } catch (err) {
+    if (err?.name === 'RenderingCancelledException' || token !== renderToken) return;
+    console.error('Could not draw page', index + 1, err);
+    showPageError(navigator.onLine === false
+      ? 'The page could not be loaded. Check your connection and try again.'
+      : 'The page could not be drawn. Try again.');
+  }
+}
+
 
 // --- Screens, night mode ---
 
@@ -259,7 +336,7 @@ function goToPage(index) {
   prevPageBtn.disabled = currentPage === 0;
   nextPageBtn.disabled = currentPage === TOTAL_PAGES - 1;
   updateFavoriteButton();
-  loadPageImage(currentPage);
+  drawPage(currentPage);
 }
 
 // Opens a page that is not a step from the one on screen (a jump), so the drug the user opened before no longer applies.
@@ -276,35 +353,6 @@ function openDrug(drug) {
   showScreen('page');
 }
 
-function loadPageImage(index) {
-  const token = ++loadToken;
-  spinner.style.display = 'flex';
-  pageError.classList.remove('show');
-  pageImage.alt = `Book page ${bookPage(index)}`;
-
-  const probe = new Image();
-  probe.onload = () => {
-    if (token !== loadToken) return;
-    pageImage.src = probe.src;
-    spinner.style.display = 'none';
-    canvasWrapper.scrollTo(0, 0);
-    preload(index + 1);
-    preload(index - 1);
-  };
-  probe.onerror = () => {
-    if (token !== loadToken) return;
-    spinner.style.display = 'none';
-    pageError.classList.add('show');
-  };
-  probe.src = pageUrl(index);
-}
-
-// Fetching the neighbours ahead of time makes the next swipe instant (and keeps them in the offline cache).
-function preload(index) {
-  if (index < 0 || index >= TOTAL_PAGES) return;
-  new Image().src = pageUrl(index);
-}
-
 prevPageBtn.addEventListener('click', () => goToPage(currentPage - 1));
 nextPageBtn.addEventListener('click', () => goToPage(currentPage + 1));
 backToSearchBtn.addEventListener('click', () => showScreen('search'));
@@ -312,7 +360,7 @@ directSearchBtn.addEventListener('click', () => {
   showScreen('search');
   drugSearchInput.focus();
 });
-pageRetryBtn.addEventListener('click', () => loadPageImage(currentPage));
+pageRetryBtn.addEventListener('click', () => drawPage(currentPage));
 
 // Swipe sideways to turn the page. Pinch-zoom keeps working: while the page is zoomed in,
 // a sideways drag moves around the page instead of turning it.
@@ -405,13 +453,9 @@ btnCopyAll.addEventListener('click', async () => {
 
 exportPageBtn.addEventListener('click', () => openModal(exportModal));
 
-// The export modal promises a PNG, so the page image is redrawn as one (without the night filter).
+// The export modal promises a PNG of the page itself; the night filter is only CSS, so it is not in the file.
 async function pageAsPng() {
-  if (!pageImage.complete || !pageImage.naturalWidth || spinner.style.display !== 'none') return null;
-  const canvas = document.createElement('canvas');
-  canvas.width = pageImage.naturalWidth;
-  canvas.height = pageImage.naturalHeight;
-  canvas.getContext('2d').drawImage(pageImage, 0, 0);
+  if (drawnPage !== currentPage || spinner.style.display !== 'none') return null;
   return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
 }
 
@@ -498,6 +542,7 @@ async function initApp() {
     showToast('Failed to load the drug list: ' + err.message);
     return;
   }
+  loadBook().catch(() => {}); // start reading the book now so the first page opens quickly
   // The page text is only needed to copy or share, so a failure here does not stop reading.
   loadJson('pages_text.json').then((text) => { pagesText = text; }).catch((err) => console.warn('pages_text.json:', err));
 }
