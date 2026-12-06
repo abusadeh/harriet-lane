@@ -310,7 +310,7 @@ body {
   padding: 20px;
 }
 
-.modal-overlay.active {
+.modal-overlay.show {
   display: flex;
 }
 
